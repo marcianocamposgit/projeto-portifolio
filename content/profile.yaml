@@ -1,0 +1,55 @@
+nome: Marciano Ferreira Campos
+titulo: Desenvolvedor de Software | Python & C# .NET | Automacao e Sistemas Desktop
+subtitulo: "Transformo gargalos operacionais em sistemas digitais: do levantamento com o usuario ate o .exe na mao dele."
+
+localizacao: Manaus, AM
+disponibilidade: Presencial / Hibrido / Remoto
+
+links:
+  github: https://github.com/marcianocamposgit
+  linkedin: https://linkedin.com/in/marcianocamposgit
+  email: marciano.campos@outlook.com
+
+sobre: |
+  Desenvolvedor com foco em resolver problemas reais de operacao e industria.
+  Trabalho com Python e C# .NET, construindo desde pipelines de dados e
+  automacoes desktop ate aplicacoes fullstack com deploy em nuvem.
+
+  Meu diferencial e sentar com o usuario, entender a dor no detalhe,
+  e entregar software que funciona no dia seguinte — sem servidor
+  quando nao precisa, sem framework quando nao agrega.
+
+  Experiencia pratica em ambientes industriais (NPI, IQC, SAP/MES),
+  setor fiscal e educacao. Todos os projetos do portfolio resolvem
+  dores reais com usuarios reais.
+
+competencias:
+  linguagens:
+    - Python
+    - C#
+    - JavaScript (ES6+)
+    - SQL
+    - PowerShell
+  frameworks:
+    - FastAPI
+    - ASP.NET Core
+    - CustomTkinter
+    - Windows Forms
+    - Jinja2
+  bancos:
+    - SQLite
+    - PostgreSQL
+    - SQLModel
+  ferramentas:
+    - Git
+    - PyInstaller
+    - Pytest
+    - Ruff / Mypy
+    - Pydantic
+  conceitos:
+    - Clean Architecture
+    - Domain-Driven Design
+    - ETL / Pipeline de Dados
+    - Offline-First (PWA)
+    - Merge Incremental
+    - SLA / Auditoria

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.nome }} | Portfolio</title>
+    <meta name="description" content="{{ profile.titulo }}">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="hero__name">{{ profile.nome }}</h1>
+            <p class="hero__title">{{ profile.titulo }}</p>
+            <p class="hero__subtitle">{{ profile.subtitulo }}</p>
+            <div class="hero__links">
+                {% if profile.links.github %}
+                <a href="{{ profile.links.github }}" target="_blank" class="btn btn--primary">GitHub</a>
+                {% endif %}
+                {% if profile.links.linkedin %}
+                <a href="{{ profile.links.linkedin }}" target="_blank" class="btn btn--secondary">LinkedIn</a>
+                {% endif %}
+                {% if profile.links.email %}
+                <a href="mailto:{{ profile.links.email }}" class="btn btn--secondary">Email</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+        <div class="container">
+            <h2 class="section__title">Sobre</h2>
+            <div class="about__text">
+                {% for paragrafo in profile.sobre.strip().split('\n\n') %}
+                <p>{{ paragrafo.strip() }}</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPETENCIAS -->
+    <section class="section section--alt" id="competencias">
+        <div class="container">
+            <h2 class="section__title">Competencias</h2>
+            <div class="skills-grid">
+                {% for categoria, itens in profile.competencias.items() %}
+                <div class="skill-group">
+                    <h3 class="skill-group__title">{{ categoria | capitalize }}</h3>
+                    <div class="skill-tags">
+                        {% for item in itens %}
+                        <span class="tag">{{ item }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETOS DESTAQUE -->
+    <section class="section" id="projetos">
+        <div class="container">
+            <h2 class="section__title">Projetos em Destaque</h2>
+            {% for proj in projetos_destaque %}
+            <article class="project project--featured">
+                <div class="project__header">
+                    <h3 class="project__name">{{ proj.nome }}</h3>
+                    <span class="project__status project__status--{{ 'active' if 'producao' in proj.status.lower() else 'done' }}">{{ proj.status }}</span>
+                </div>
+                <p class="project__tagline">{{ proj.tagline }}</p>
+
+                <div class="project__body">
+                    <div class="project__section">
+                        <h4>Contexto / Dor</h4>
+                        <p>{{ proj.contexto.strip() }}</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Decisao de Arquitetura</h4>
+                        <p>{{ proj.decisao.strip() }}</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Stack</h4>
+                        <div class="skill-tags">
+                            {% for tech in proj.stack %}
+                            <span class="tag tag--tech">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="project__section">
+                        <h4>Impacto</h4>
+                        <ul class="impact-list">
+                            {% for item in proj.impacto %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project__links">
+                    <a href="{{ proj.repo }}" target="_blank" class="btn btn--small">Ver no GitHub</a>
+                    {% if proj.demo is defined and proj.demo %}
+                    <a href="{{ proj.demo }}" target="_blank" class="btn btn--small btn--secondary">Demo</a>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- OUTROS PROJETOS -->
+    {% if projetos_outros %}
+    <section class="section section--alt" id="outros">
+        <div class="container">
+            <h2 class="section__title">Outros Projetos</h2>
+            <div class="projects-grid">
+                {% for proj in projetos_outros %}
+                <article class="project project--compact">
+                    <div class="project__header">
+                        <h3 class="project__name">{{ proj.nome }}</h3>
+                        <span class="project__status project__status--{{ 'wip' if 'desenvolvimento' in proj.status.lower() else 'done' }}">{{ proj.status }}</span>
+                    </div>
+                    <p class="project__tagline">{{ proj.tagline }}</p>
+                    <div class="skill-tags">
+                        {% for tech in proj.stack[:5] %}
+                        <span class="tag tag--small">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="project__links">
+                        <a href="{{ proj.repo }}" target="_blank" class="btn btn--small">GitHub</a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>{{ profile.nome }} &middot; {{ profile.localizacao }}</p>
+            <p class="footer__sub">Construido com Python + Jinja2 + YAML &middot; Conteudo e apresentacao separados</p>
+        </div>
+    </footer>
+
+</body>
+</html>

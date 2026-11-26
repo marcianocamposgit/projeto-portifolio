@@ -1,0 +1,131 @@
+projetos:
+  - id: qive-assistente-fiscal
+    nome: Qive Assistente Fiscal
+    tagline: "Sistema desktop de gestao fiscal com alertas, SLA e ranking de prestadores"
+    status: Em producao
+    destaque: true
+    repo: https://github.com/marcianocamposgit/qive-assistente-fiscal
+
+    contexto: |
+      O setor fiscal recebia dezenas de notas por dia via Qive, mas controlava
+      tudo em planilhas manuais. Nao havia alertas de prazo, visibilidade para
+      a gestao, nem historico das acoes tomadas. O assistente fiscal perdia
+      ~45min/dia montando planilhas que se perdiam a cada nova exportacao.
+
+    decisao: |
+      Sistema desktop 100% local (sem servidor), com motor de regras configuraveis
+      (R1: NFS-e 48h, R2: NF-e intra 7d, R3: NF-e inter 15d), merge incremental
+      que preserva marcacoes do usuario entre importacoes, e controle de SLA com
+      ranking de prestadores por atraso.
+
+    stack:
+      - Python 3.12
+      - CustomTkinter
+      - SQLite (WAL)
+      - pandas / openpyxl
+      - PyInstaller
+      - pytest (21 testes)
+
+    impacto:
+      - "314+ notas processadas por ciclo"
+      - "De ~45min/dia em planilhas para <5min no dashboard"
+      - "4 KPIs em tempo real + ranking de prestadores"
+      - "Build standalone (.exe) — duplo clique, sem dependencias"
+      - "Usuario final validou e aprovou no primeiro dia"
+
+  - id: mathquest
+    nome: MathQuest
+    tagline: "PWA educacional offline-first com backend FastAPI e painel parental"
+    status: Completo
+    destaque: true
+    repo: https://github.com/marcianocamposgit/mathquest
+    demo: https://dreamy-mandazi-f4f46b.netlify.app
+
+    contexto: |
+      Necessidade de uma aplicacao educacional leve, acessivel e funcional em
+      conectividade intermitente, sem overengineering de frameworks pesados.
+      Foco em ensinar matematica por compreensao, nao memorizacao.
+
+    decisao: |
+      Frontend JS Vanilla (ES6+) com Service Workers (offline-first).
+      Backend Python FastAPI + SQLModel com auth JWT (pai) e token simples (crianca).
+      Deploy em Render (API) + Netlify (front) + Aiven (PostgreSQL).
+      Construido em 3 dias de desenvolvimento intensivo.
+
+    stack:
+      - Python FastAPI
+      - JavaScript ES6+ (vanilla)
+      - SQLModel / PostgreSQL
+      - JWT / Auth
+      - Service Workers (PWA)
+      - Chart.js
+      - Netlify + Render
+
+    impacto:
+      - "Entrega fullstack end-to-end em 3 dias"
+      - "PWA instalavel, funciona 100% offline"
+      - "17 conquistas + 3 modos de jogo + progressao por nivel"
+      - "Painel do pai com graficos e historico sem cadastro obrigatorio"
+      - "Deploy multi-plataforma (Netlify + Render + Aiven)"
+
+  - id: sistema-iqc
+    nome: Sistema IQC
+    tagline: "Controle de qualidade industrial conforme NBR 5426"
+    status: Completo
+    destaque: false
+    repo: https://github.com/marcianocamposgit/SistemaIQC
+
+    contexto: |
+      Inspecao de entrada de componentes (LCD, RAM, SSD) feita em planilhas,
+      com calculo manual de amostragem NBR 5426, risco de erro humano e
+      sem rastreabilidade das decisoes (aprovado/reprovado).
+
+    decisao: |
+      Sistema desktop em C# .NET 8 com Windows Forms. Calculo automatico
+      de amostragem conforme NBR 5426 (Nivel II, NQA 0.65). Banco SQLite
+      local para historico de inspecoes. Exportacao para Excel no formato
+      FOR.CQ-002.
+
+    stack:
+      - "C# .NET 8.0"
+      - Windows Forms
+      - SQLite
+      - EPPlus (Excel)
+
+    impacto:
+      - "Substituiu planilha por sistema com rastreabilidade completa"
+      - "Calculo automatico de amostragem NBR 5426"
+      - "Historico de inspecoes com filtros e exportacao"
+      - "Validacao em ~0.3 segundos por componente"
+
+  - id: job-hunter-automation
+    nome: Job Hunter Automation
+    tagline: "Pipeline ETL para triagem inteligente de vagas com LLM Scoring"
+    status: Em desenvolvimento
+    destaque: false
+    repo: https://github.com/marcianocamposgit/job-hunter-automation
+
+    contexto: |
+      Buscar vagas manualmente em portais, filtrar por criterios pessoais e
+      manter controle do que ja foi visto e aplicado consome horas por semana.
+      Raspagem de portais fechados quebra no primeiro Cloudflare.
+
+    decisao: |
+      Pipeline ETL que conecta diretamente a APIs publicas de ATS
+      (Greenhouse, Lever, Gupy). Normaliza dados, deduplica via Hash Canonico
+      e aplica triagem em cascata: filtro deterministico (palavras-chave)
+      seguido de LLM Scorer (Gemini/DeepSeek) para avaliar fit.
+
+    stack:
+      - Python 3.12+
+      - Pydantic v2
+      - SQLite
+      - Pytest
+      - Ruff / Mypy
+      - Google Gemini / DeepSeek (API)
+
+    impacto:
+      - "Deduplicacao cross-source via Hash Canonico"
+      - "Merge Matrix 2x2 (ATS > Agregador, com fallback)"
+      - "Triagem automatica com LLM Scoring"
+      - "Idempotente — roda diariamente sem duplicar dados"
