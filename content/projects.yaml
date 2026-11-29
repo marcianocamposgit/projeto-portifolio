@@ -1,24 +1,17 @@
 projetos:
+  # ===================================
+  # DESTAQUES (4 cases)
+  # ===================================
+
   - id: avell-npi-digitalization
-    nome: Sistema de Digitalizacao de Processo NPI
-    tagline: "Plataforma web que digitalizou 100% do fluxo de New Product Introduction substituindo planilhas e processos manuais"
-    status: Em producao
+    nome: "Sistema de Digitalização de Processo NPI"
+    tagline: "Plataforma web que digitalizou 100% do fluxo de New Product Introduction, substituindo planilhas e processos manuais"
+    status: "Em produção"
     destaque: true
-
     contexto: |
-      O processo de NPI dependia de fluxos manuais (Word, Excel, WhatsApp),
-      gerando falta de rastreabilidade por numero de serie, dependencia de
-      conhecimento tribal e alto retrabalho na montagem do relatorio formal
-      de engenharia (FOR.ENG-003).
-
+      O processo de NPI dependia de fluxos manuais (Word, Excel, WhatsApp), gerando falta de rastreabilidade por número de série, dependência de conhecimento tribal e alto retrabalho na montagem do relatório formal de engenharia (FOR.ENG-003).
     decisao: |
-      Adocao de Clean Architecture em .NET, separando rigorosamente Domain,
-      Application, Infrastructure e Web. Implementacao de Use Case Pattern,
-      Audit Interceptors no EF Core para rastreabilidade de alteracoes e
-      motor de templates (QuestPDF) para geracao dinamica de 17 secoes do
-      relatorio formal. Checklists digitais com gates de sequencia e
-      instrucoes tecnicas embutidas (Rev05).
-
+      Adoção de Clean Architecture em .NET, separando rigorosamente Domain, Application, Infrastructure e Web. Implementação de Use Case Pattern, Audit Interceptors no EF Core para rastreabilidade de alterações e motor de templates (QuestPDF) para geração dinâmica de 17 seções do relatório formal. Checklists digitais com gates de sequência e instruções técnicas embutidas (Rev05).
     stack:
       - ".NET / ASP.NET Core"
       - "Razor Pages"
@@ -27,185 +20,174 @@ projetos:
       - "QuestPDF"
       - "xUnit / NetArchTest"
       - "Bootstrap 5"
-
     impacto:
-      - "Digitalizacao de 100% do fluxo NPI"
-      - "Eliminacao de entradas manuais e erros de transcricao"
+      - "Digitalização de 100% do fluxo NPI"
+      - "Eliminação de entradas manuais e erros de transcrição"
       - "Garantia de integridade dos dados para auditoria via EF Core Interceptors"
-      - "Reducao drastica do tempo de preparacao da documentacao de engenharia"
-      - "Acompanhamento pos-NPI automatizado de 4 semanas"
+      - "Redução drástica do tempo de preparação da documentação de engenharia"
+      - "Acompanhamento pós-NPI automatizado de 4 semanas"
 
   - id: sistema-gestao-bar
-    nome: Sistema de Gestao para Estabelecimento de Alimentacao
-    tagline: "Sistema web local-first para operacao completa: mesas, comandas, caixa, estoque e relatorios, sem internet"
-    status: Em producao
+    nome: "Sistema de Gestão para Bares"
+    tagline: "Sistema web local-first para bar: mesas, comandas, caixa, estoque e relatórios — PC caixa + tablet Android, sem internet"
+    status: "Em produção"
     destaque: true
-
     contexto: |
-      Estabelecimento operava com caderno de comandas, calculo manual de conta
-      e controle de estoque no papel. Sem internet confiavel, com tablets
-      Android reaproveitados e equipe com pouca familiaridade com tecnologia.
-      Precisava de um sistema que funcionasse 100% na rede local, sem depender
-      de nuvem, e que fosse operavel por toque em tela pequena.
-
+      Bar operava com caderno de comandas, cálculo manual de conta e estoque no papel. Internet não confiável, tablets Android reaproveitados e equipe com pouca familiaridade com tecnologia. Precisava operar 100% na rede local, por toque em tela pequena, com plano B de operação só pelo PC se o Wi-Fi cair.
     decisao: |
-      Arquitetura web local-first: servidor Flask + Waitress num PC Windows
-      (caixa), clientes acessando via Chrome na rede Wi-Fi. SQLite em modo WAL
-      para concorrencia de leitura/escrita entre tablet e PC na mesma comanda.
-      Frontend responsivo a partir de 360px, otimizado para toque, com PWA
-      instalavel em tela cheia. Empacotamento com PyInstaller em .exe standalone
-      (sem Python no cliente), instalacao via .bat com configuracao automatica
-      de firewall e inicializacao com o Windows. Backup automatico do banco
-      com retencao de 7 dias. Migracao de versao desktop (Tkinter) para web
-      preservando dados e historico.
-
+      Flask + Waitress num PC Windows (caixa), clientes Chrome na rede local. SQLite em WAL para concorrência tablet+PC na mesma comanda sem perda nem duplicidade. Login por PIN com perfis Operador/Gerente e autorização do gerente em ações sensíveis, com trilha de quem/quando. Caixa com conferência por forma de pagamento e regra de negócio "noite do caixa" (pós-meia-noite conta no dia da abertura). Frontend responsivo a partir de 360px com PWA instalável. PyInstaller gera .exe standalone com janela Tkinter do servidor. Backup automático com retenção de 7.
     stack:
       - "Python 3.14"
       - "Flask + Waitress"
       - "SQLite (WAL)"
-      - "Jinja2 + CSS proprio + JS vanilla"
+      - "Jinja2 + CSS próprio + JS vanilla"
       - "PyInstaller (.exe standalone)"
       - "PWA / Service Workers"
       - "pytest"
-      - "PowerShell (instalacao e firewall)"
-
     impacto:
-      - "Operacao real em producao: PC caixa + tablet Android reaproveitado"
-      - "Zero dependencia de internet: funciona 100% na rede local"
-      - "Concorrencia real: garcom e caixa operam a mesma comanda simultaneamente"
-      - "Layout responsivo a partir de 360px (celular, tablet, PC)"
-      - "Instalacao automatizada (.bat): firewall, IP fixo, inicializacao com Windows"
-      - "Backup automatico diario + backup manual sob demanda"
-      - "Migracao suave da versao desktop (Tkinter) para web sem perda de dados"
-      - "11 etapas de entrega documentadas, com roteiro de instalacao e treinamento"
+      - "Tablet e PC operam a mesma comanda simultaneamente, sem perda nem duplicidade"
+      - "100% rede local: sem internet; plano B opera o bar inteiro só pelo PC"
+      - "Ações sensíveis exigem PIN de gerente na hora + trilha de auditoria"
+      - "Caixa conferido por forma de pagamento (dinheiro, débito, crédito, PIX)"
+      - "Cardápio importado de planilha com preview linha a linha e erros destacados"
+      - "Relatórios com regra 'noite do caixa' e exportação CSV"
+      - "Backup automático (7 retenção) + backup manual sob demanda"
+      - ".exe instala sem Python e inicia com o Windows"
+      - "Layout a partir de 360px: celular, tablet e PC"
 
   - id: qive-assistente-fiscal
-    nome: Qive Assistente Fiscal
-    tagline: "Sistema desktop de gestao fiscal com alertas, SLA e ranking de prestadores"
-    status: Em producao
+    nome: "Qive Assistente Fiscal"
+    tagline: "Sistema desktop de gestão fiscal com alertas, SLA e ranking de prestadores"
+    status: "Em produção"
     destaque: true
     repo: https://github.com/marcianocamposgit/qive-assistente-fiscal
-
     contexto: |
-      O setor fiscal recebia dezenas de notas por dia via Qive, mas controlava
-      tudo em planilhas manuais. Nao havia alertas de prazo, visibilidade para
-      a gestao, nem historico das acoes tomadas. O assistente fiscal perdia
-      ~45min/dia montando planilhas que se perdiam a cada nova exportacao.
-
+      O setor fiscal recebia dezenas de notas por dia via Qive, mas controlava tudo em planilhas manuais. Não havia alertas de prazo, visibilidade para a gestão, nem histórico das ações tomadas. O assistente fiscal perdia ~45min/dia montando planilhas que se perdiam a cada nova exportação.
     decisao: |
-      Sistema desktop 100% local (sem servidor), com motor de regras configuraveis
-      (R1: NFS-e 48h, R2: NF-e intra 7d, R3: NF-e inter 15d), merge incremental
-      que preserva marcacoes do usuario entre importacoes, e controle de SLA com
-      ranking de prestadores por atraso.
-
+      Sistema desktop 100% local (sem servidor), com motor de regras configuráveis (R1: NFS-e 48h, R2: NF-e intra 7d, R3: NF-e inter 15d), merge incremental que preserva marcações do usuário entre importações, e controle de SLA com ranking de prestadores por atraso.
     stack:
-      - Python 3.12
-      - CustomTkinter
-      - SQLite (WAL)
-      - pandas / openpyxl
-      - PyInstaller
-      - pytest (21 testes)
-
+      - "Python 3.12"
+      - "CustomTkinter"
+      - "SQLite (WAL)"
+      - "pandas / openpyxl"
+      - "PyInstaller"
+      - "pytest (21 testes)"
     impacto:
       - "314+ notas processadas por ciclo"
       - "De ~45min/dia em planilhas para <5min no dashboard"
       - "4 KPIs em tempo real + ranking de prestadores"
-      - "Build standalone (.exe) - duplo clique, sem dependencias"
-      - "Usuario final validou e aprovou no primeiro dia"
+      - "Build standalone (.exe) — duplo clique, sem dependências"
+      - "Usuário final validou e aprovou no primeiro dia"
 
   - id: mathquest
-    nome: MathQuest
+    nome: "MathQuest"
     tagline: "PWA educacional offline-first com backend FastAPI e painel parental"
-    status: Completo
+    status: "Completo"
     destaque: true
     repo: https://github.com/marcianocamposgit/mathquest
     demo: https://dreamy-mandazi-f4f46b.netlify.app
-
     contexto: |
-      Necessidade de uma aplicacao educacional leve, acessivel e funcional em
-      conectividade intermitente, sem overengineering de frameworks pesados.
-      Foco em ensinar matematica por compreensao, nao memorizacao.
-
+      Necessidade de uma aplicação educacional leve, acessível e funcional em conectividade intermitente, sem overengineering de frameworks pesados. Foco em ensinar matemática por compreensão, não memorização.
     decisao: |
-      Frontend JS Vanilla (ES6+) com Service Workers (offline-first).
-      Backend Python FastAPI + SQLModel com auth JWT (pai) e token simples (crianca).
-      Deploy em Render (API) + Netlify (front) + Aiven (PostgreSQL).
-      Construido em 3 dias de desenvolvimento intensivo.
-
+      Frontend JS Vanilla (ES6+) com Service Workers (offline-first). Backend Python FastAPI + SQLModel com auth JWT (pai) e token simples (criança). Deploy em Render (API) + Netlify (front) + Aiven (PostgreSQL). Construído em 3 dias de desenvolvimento intensivo.
     stack:
-      - Python FastAPI
-      - JavaScript ES6+ (vanilla)
-      - SQLModel / PostgreSQL
-      - JWT / Auth
-      - Service Workers (PWA)
-      - Chart.js
-      - Netlify + Render
-
+      - "Python FastAPI"
+      - "JavaScript ES6+ (vanilla)"
+      - "SQLModel / PostgreSQL"
+      - "JWT / Auth"
+      - "Service Workers (PWA)"
+      - "Chart.js"
+      - "Netlify + Render"
     impacto:
       - "Entrega fullstack end-to-end em 3 dias"
-      - "PWA instalavel, funciona 100% offline"
-      - "17 conquistas + 3 modos de jogo + progressao por nivel"
-      - "Painel do pai com graficos e historico sem cadastro obrigatorio"
+      - "PWA instalável, funciona 100% offline"
+      - "17 conquistas + 3 modos de jogo + progressão por nível"
+      - "Painel do pai com gráficos e histórico sem cadastro obrigatório"
       - "Deploy multi-plataforma (Netlify + Render + Aiven)"
 
+  # ===================================
+  # OUTROS PROJETOS (4 cases)
+  # ===================================
+
+  - id: sistema-estoque-wms
+    nome: "Sistema de Gestão de Estoque (WMS)"
+    tagline: "Sistema web para requisição, separação guiada, inventário cíclico e rastreabilidade de movimentações"
+    status: "Em produção"
+    destaque: false
+    contexto: |
+      Controle de estoque feito em planilhas e anotações manuais, sem rastreabilidade de movimentações, sem separação guiada e sem inventário cíclico sistematizado. Erros de contagem e divergências entre físico e sistema frequentes.
+    decisao: |
+      Aplicação web em Django com banco de dados relacional, fluxo de requisição com aprovação, separação guiada por localização, inventário cíclico com contagem e recontagem, e histórico completo de movimentações com rastreabilidade.
+    stack:
+      - "Python / Django 5.2"
+      - "SQLite"
+      - "HTML / CSS / JavaScript"
+    impacto:
+      - "Rastreabilidade completa de todas as movimentações de estoque"
+      - "Separação guiada reduz erros de picking"
+      - "Inventário cíclico sistematizado com histórico de contagens"
+      - "Fluxo de requisição com aprovação e controle de responsável"
+
+  - id: dashboard-devolucoes
+    nome: "Dashboard de Devoluções"
+    tagline: "Dashboard inteligente para controle e análise de devoluções"
+    status: "Em produção"
+    destaque: false
+    contexto: |
+      Controle de devoluções disperso em e-mails, planilhas e sistemas diferentes, sem visão consolidada dos motivos, volumes e tendências. Gestão sem indicadores para tomada de decisão.
+    decisao: |
+      Dashboard em Python com visualizações interativas para acompanhamento de devoluções por período, motivo, produto e status. Dados consolidados de múltiplas fontes com atualização periódica.
+    stack:
+      - "Python"
+      - "Pandas"
+      - "Plotly / Streamlit"
+      - "SQLite"
+    impacto:
+      - "Visão consolidada de todas as devoluções em um único painel"
+      - "Indicadores por motivo, produto e período para tomada de decisão"
+      - "Identificação de tendências e padrões recorrentes"
+      - "Redução do tempo de análise de dias para minutos"
+
   - id: sistema-iqc
-    nome: Sistema IQC
+    nome: "Sistema IQC"
     tagline: "Controle de qualidade industrial conforme NBR 5426"
-    status: Completo
+    status: "Completo"
     destaque: false
     repo: https://github.com/marcianocamposgit/SistemaIQC
-
     contexto: |
-      Inspecao de entrada de componentes (LCD, RAM, SSD) feita em planilhas,
-      com calculo manual de amostragem NBR 5426, risco de erro humano e
-      sem rastreabilidade das decisoes (aprovado/reprovado).
-
+      Inspeção de entrada de componentes (LCD, RAM, SSD) feita em planilhas, com cálculo manual de amostragem NBR 5426, risco de erro humano e sem rastreabilidade das decisões (aprovado/reprovado).
     decisao: |
-      Sistema desktop em C# .NET 8 com Windows Forms. Calculo automatico
-      de amostragem conforme NBR 5426 (Nivel II, NQA 0.65). Banco SQLite
-      local para historico de inspecoes. Exportacao para Excel no formato
-      FOR.CQ-002.
-
+      Sistema desktop em C# .NET 8 com Windows Forms. Cálculo automático de amostragem conforme NBR 5426 (Nível II, NQA 0.65). Banco SQLite local para histórico de inspeções. Exportação para Excel no formato FOR.CQ-002.
     stack:
       - "C# .NET 8.0"
-      - Windows Forms
-      - SQLite
-      - EPPlus (Excel)
-
+      - "Windows Forms"
+      - "SQLite"
+      - "EPPlus (Excel)"
     impacto:
       - "Substituiu planilha por sistema com rastreabilidade completa"
-      - "Calculo automatico de amostragem NBR 5426"
-      - "Historico de inspecoes com filtros e exportacao"
-      - "Validacao em ~0.3 segundos por componente"
+      - "Cálculo automático de amostragem NBR 5426"
+      - "Histórico de inspeções com filtros e exportação"
+      - "Validação em ~0.3 segundos por componente"
 
   - id: job-hunter-automation
-    nome: Job Hunter Automation
+    nome: "Job Hunter Automation"
     tagline: "Pipeline ETL para triagem inteligente de vagas com LLM Scoring"
-    status: Em desenvolvimento
+    status: "Em desenvolvimento"
     destaque: false
     repo: https://github.com/marcianocamposgit/job-hunter-automation
-
     contexto: |
-      Buscar vagas manualmente em portais, filtrar por criterios pessoais e
-      manter controle do que ja foi visto e aplicado consome horas por semana.
-      Raspagem de portais fechados quebra no primeiro Cloudflare.
-
+      Buscar vagas manualmente em portais, filtrar por critérios pessoais e manter controle do que já foi visto e aplicado consome horas por semana. Raspagem de portais fechados quebra no primeiro Cloudflare.
     decisao: |
-      Pipeline ETL que conecta diretamente a APIs publicas de ATS
-      (Greenhouse, Lever, Gupy). Normaliza dados, deduplica via Hash Canonico
-      e aplica triagem em cascata: filtro deterministico (palavras-chave)
-      seguido de LLM Scorer (Gemini/DeepSeek) para avaliar fit.
-
+      Pipeline ETL que conecta diretamente a APIs públicas de ATS (Greenhouse, Lever, Gupy). Normaliza dados, deduplica via Hash Canônico e aplica triagem em cascata: filtro determinístico (palavras-chave) seguido de LLM Scorer (Gemini/DeepSeek) para avaliar fit.
     stack:
-      - Python 3.12+
-      - Pydantic v2
-      - SQLite
-      - Pytest
-      - Ruff / Mypy
-      - Google Gemini / DeepSeek (API)
-
+      - "Python 3.12+"
+      - "Pydantic v2"
+      - "SQLite"
+      - "Pytest"
+      - "Ruff / Mypy"
+      - "Google Gemini / DeepSeek (API)"
     impacto:
-      - "Deduplicacao cross-source via Hash Canonico"
+      - "Deduplicação cross-source via Hash Canônico"
       - "Merge Matrix 2x2 (ATS > Agregador, com fallback)"
-      - "Triagem automatica com LLM Scoring"
-      - "Idempotente - roda diariamente sem duplicar dados"
+      - "Triagem automática com LLM Scoring"
+      - "Idempotente — roda diariamente sem duplicar dados"

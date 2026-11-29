@@ -1,10 +1,14 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ profile.nome }} | Portfolio</title>
     <meta name="description" content="{{ profile.titulo }}">
+    <meta property="og:title" content="{{ profile.nome }} | Portfólio" />
+    <meta property="og:description" content="{{ profile.titulo }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://marcianocamposgit.github.io/projeto-portifolio/" />
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,7 +48,7 @@
     <!-- COMPETENCIAS -->
     <section class="section section--alt" id="competencias">
         <div class="container">
-            <h2 class="section__title">Competencias</h2>
+            <h2 class="section__title">Competências</h2>
             <div class="skills-grid">
                 {% for categoria, itens in profile.competencias.items() %}
                 <div class="skill-group">
@@ -68,7 +72,7 @@
             <article class="project project--featured">
                 <div class="project__header">
                     <h3 class="project__name">{{ proj.nome }}</h3>
-                    <span class="project__status project__status--{{ 'active' if 'producao' in proj.status.lower() else 'done' }}">{{ proj.status }}</span>
+                    <span class="project__status project__status--{{ 'active' if 'produ' in proj.status.lower() else 'done' }}">{{ proj.status }}</span>
                 </div>
                 <p class="project__tagline">{{ proj.tagline }}</p>
 
@@ -78,7 +82,7 @@
                         <p>{{ proj.contexto.strip() }}</p>
                     </div>
                     <div class="project__section">
-                        <h4>Decisao de Arquitetura</h4>
+                        <h4>Decisão de Arquitetura</h4>
                         <p>{{ proj.decisao.strip() }}</p>
                     </div>
                     <div class="project__section">
@@ -100,7 +104,7 @@
                 </div>
 
                 <div class="project__links">
-                    {% if proj.repo %}<a href="{{ proj.repo }}" target="_blank" class="btn btn--small">Ver no GitHub</a>{% endif %}
+                    <a href="{{ proj.repo }}" target="_blank" class="btn btn--small">Ver no GitHub</a>
                     {% if proj.demo is defined and proj.demo %}
                     <a href="{{ proj.demo }}" target="_blank" class="btn btn--small btn--secondary">Demo</a>
                     {% endif %}
@@ -120,7 +124,7 @@
                 <article class="project project--compact">
                     <div class="project__header">
                         <h3 class="project__name">{{ proj.nome }}</h3>
-                        <span class="project__status project__status--{{ 'wip' if 'desenvolvimento' in proj.status.lower() else 'done' }}">{{ proj.status }}</span>
+                        <span class="project__status project__status--{{ 'wip' if 'desenvolv' in proj.status.lower() else 'done' }}">{{ proj.status }}</span>
                     </div>
                     <p class="project__tagline">{{ proj.tagline }}</p>
                     <div class="skill-tags">
@@ -129,7 +133,7 @@
                         {% endfor %}
                     </div>
                     <div class="project__links">
-                        {% if proj.repo %}<a href="{{ proj.repo }}" target="_blank" class="btn btn--small">GitHub</a>{% endif %}
+                        <a href="{{ proj.repo }}" target="_blank" class="btn btn--small">GitHub</a>
                     </div>
                 </article>
                 {% endfor %}
@@ -142,7 +146,7 @@
     <footer class="footer">
         <div class="container">
             <p>{{ profile.nome }} &middot; {{ profile.localizacao }}</p>
-            <p class="footer__sub">Construido com Python + Jinja2 + YAML &middot; Conteudo e apresentacao separados</p>
+            <p class="footer__sub">Construído com Python + Jinja2 + YAML &middot; Conteúdo e apresentação separados</p>
         </div>
     </footer>
 

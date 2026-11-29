@@ -1,9 +1,9 @@
 nome: Marciano Ferreira Campos
-titulo: Desenvolvedor de Software | Python & C# .NET | Automacao e Sistemas Desktop
-subtitulo: "Transformo gargalos operacionais em sistemas digitais: do levantamento com o usuario ate o .exe na mao dele."
+titulo: "Analista de Engenharia de Testes & Desenvolvedor de Software | C# .NET & Python | Chão de Fábrica ao Código em Produção"
+subtitulo: "Transformo gargalos operacionais em sistemas digitais: do levantamento com o usuário até o .exe na mão dele."
 
-localizacao: Manaus, AM
-disponibilidade: Presencial / Hibrido / Remoto
+localizacao: "Manaus, AM"
+disponibilidade: "Presencial / Híbrido / Remoto"
 
 links:
   github: https://github.com/marcianocamposgit
@@ -11,17 +11,11 @@ links:
   email: marcianocamp@gmail.com
 
 sobre: |
-  Desenvolvedor com foco em resolver problemas reais de operacao e industria.
-  Trabalho com Python e C# .NET, construindo desde pipelines de dados e
-  automacoes desktop ate aplicacoes fullstack com deploy em nuvem.
+  Mais de 15 anos trabalhando com tecnologia em ambientes industriais. Comecei na eletrônica e no suporte técnico, passei por automação, engenharia de testes em fábricas de notebooks e SSDs, e hoje desenvolvo as ferramentas que faltam no processo.
 
-  Meu diferencial e sentar com o usuario, entender a dor no detalhe,
-  e entregar software que funciona no dia seguinte — sem servidor
-  quando nao precisa, sem framework quando nao agrega.
+  Trabalho com C# .NET, Python, PowerShell e JavaScript. Minha base em eletrônica, firmware, integração SAP/MES e rastreabilidade me permite entender o problema de quem opera e construir a solução como quem desenvolve. Meus projetos sempre começam sentando com o usuário, entendendo a dor no detalhe — além da análise de processos — e terminam com software funcionando na mão de quem precisa: documentado e com treinamento entregue.
 
-  Experiencia pratica em ambientes industriais (NPI, IQC, SAP/MES),
-  setor fiscal e educacao. Todos os projetos do portfolio resolvem
-  dores reais com usuarios reais.
+  Formação técnica em Programação e Automação Industrial e Gestão de TI, com pós-graduações em Engenharia de Software, IoT, Desenvolvimento Mobile e Engenharia Eletrônica. Certificações Google Android Enterprise.
 
 competencias:
   linguagens:
@@ -33,6 +27,8 @@ competencias:
   frameworks:
     - FastAPI
     - ASP.NET Core
+    - Django
+    - Flask
     - CustomTkinter
     - Windows Forms
     - Jinja2
@@ -46,6 +42,8 @@ competencias:
     - Pytest
     - Ruff / Mypy
     - Pydantic
+    - Power BI
+    - Streamlit
   conceitos:
     - Clean Architecture
     - Domain-Driven Design
@@ -53,3 +51,5 @@ competencias:
     - Offline-First (PWA)
     - Merge Incremental
     - SLA / Auditoria
+    - Integração SAP/MES
+    - Rastreabilidade Industrial
