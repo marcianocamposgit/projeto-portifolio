@@ -11,7 +11,7 @@ import yaml
 
 REQUIRED_PROFILE_FIELDS = ["nome", "titulo", "sobre", "links", "competencias"]
 REQUIRED_PROFILE_LINKS = ["github"]
-REQUIRED_PROJECT_FIELDS = ["id", "nome", "tagline", "status", "repo", "contexto", "decisao", "stack", "impacto"]
+REQUIRED_PROJECT_FIELDS = ["id", "nome", "tagline", "status", "contexto", "decisao", "stack", "impacto"]
 
 
 def validate_profile(data: dict) -> list:

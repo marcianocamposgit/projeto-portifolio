@@ -1,4 +1,84 @@
 projetos:
+  - id: avell-npi-digitalization
+    nome: Sistema de Digitalizacao de Processo NPI
+    tagline: "Plataforma web que digitalizou 100% do fluxo de New Product Introduction substituindo planilhas e processos manuais"
+    status: Em producao
+    destaque: true
+
+    contexto: |
+      O processo de NPI dependia de fluxos manuais (Word, Excel, WhatsApp),
+      gerando falta de rastreabilidade por numero de serie, dependencia de
+      conhecimento tribal e alto retrabalho na montagem do relatorio formal
+      de engenharia (FOR.ENG-003).
+
+    decisao: |
+      Adocao de Clean Architecture em .NET, separando rigorosamente Domain,
+      Application, Infrastructure e Web. Implementacao de Use Case Pattern,
+      Audit Interceptors no EF Core para rastreabilidade de alteracoes e
+      motor de templates (QuestPDF) para geracao dinamica de 17 secoes do
+      relatorio formal. Checklists digitais com gates de sequencia e
+      instrucoes tecnicas embutidas (Rev05).
+
+    stack:
+      - ".NET / ASP.NET Core"
+      - "Razor Pages"
+      - "Entity Framework Core"
+      - "SQLite"
+      - "QuestPDF"
+      - "xUnit / NetArchTest"
+      - "Bootstrap 5"
+
+    impacto:
+      - "Digitalizacao de 100% do fluxo NPI"
+      - "Eliminacao de entradas manuais e erros de transcricao"
+      - "Garantia de integridade dos dados para auditoria via EF Core Interceptors"
+      - "Reducao drastica do tempo de preparacao da documentacao de engenharia"
+      - "Acompanhamento pos-NPI automatizado de 4 semanas"
+
+  - id: sistema-gestao-bar
+    nome: Sistema de Gestao para Estabelecimento de Alimentacao
+    tagline: "Sistema web local-first para operacao completa: mesas, comandas, caixa, estoque e relatorios, sem internet"
+    status: Em producao
+    destaque: true
+
+    contexto: |
+      Estabelecimento operava com caderno de comandas, calculo manual de conta
+      e controle de estoque no papel. Sem internet confiavel, com tablets
+      Android reaproveitados e equipe com pouca familiaridade com tecnologia.
+      Precisava de um sistema que funcionasse 100% na rede local, sem depender
+      de nuvem, e que fosse operavel por toque em tela pequena.
+
+    decisao: |
+      Arquitetura web local-first: servidor Flask + Waitress num PC Windows
+      (caixa), clientes acessando via Chrome na rede Wi-Fi. SQLite em modo WAL
+      para concorrencia de leitura/escrita entre tablet e PC na mesma comanda.
+      Frontend responsivo a partir de 360px, otimizado para toque, com PWA
+      instalavel em tela cheia. Empacotamento com PyInstaller em .exe standalone
+      (sem Python no cliente), instalacao via .bat com configuracao automatica
+      de firewall e inicializacao com o Windows. Backup automatico do banco
+      com retencao de 7 dias. Migracao de versao desktop (Tkinter) para web
+      preservando dados e historico.
+
+    stack:
+      - "Python 3.14"
+      - "Flask + Waitress"
+      - "SQLite (WAL)"
+      - "Jinja2 + CSS proprio + JS vanilla"
+      - "PyInstaller (.exe standalone)"
+      - "PWA / Service Workers"
+      - "pytest"
+      - "PowerShell (instalacao e firewall)"
+
+    impacto:
+      - "Operacao real em producao: PC caixa + tablet Android reaproveitado"
+      - "Zero dependencia de internet: funciona 100% na rede local"
+      - "Concorrencia real: garcom e caixa operam a mesma comanda simultaneamente"
+      - "Layout responsivo a partir de 360px (celular, tablet, PC)"
+      - "Instalacao automatizada (.bat): firewall, IP fixo, inicializacao com Windows"
+      - "Backup automatico diario + backup manual sob demanda"
+      - "Migracao suave da versao desktop (Tkinter) para web sem perda de dados"
+      - "11 etapas de entrega documentadas, com roteiro de instalacao e treinamento"
+
   - id: qive-assistente-fiscal
     nome: Qive Assistente Fiscal
     tagline: "Sistema desktop de gestao fiscal com alertas, SLA e ranking de prestadores"
@@ -30,7 +110,7 @@ projetos:
       - "314+ notas processadas por ciclo"
       - "De ~45min/dia em planilhas para <5min no dashboard"
       - "4 KPIs em tempo real + ranking de prestadores"
-      - "Build standalone (.exe) — duplo clique, sem dependencias"
+      - "Build standalone (.exe) - duplo clique, sem dependencias"
       - "Usuario final validou e aprovou no primeiro dia"
 
   - id: mathquest
@@ -128,4 +208,4 @@ projetos:
       - "Deduplicacao cross-source via Hash Canonico"
       - "Merge Matrix 2x2 (ATS > Agregador, com fallback)"
       - "Triagem automatica com LLM Scoring"
-      - "Idempotente — roda diariamente sem duplicar dados"
+      - "Idempotente - roda diariamente sem duplicar dados"
