@@ -1,0 +1,501 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marciano Ferreira Campos | Portfolio</title>
+    <meta name="description" content="Desenvolvedor de Software | Python &amp; C# .NET | Automacao e Sistemas Desktop">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="hero__name">Marciano Ferreira Campos</h1>
+            <p class="hero__title">Desenvolvedor de Software | Python &amp; C# .NET | Automacao e Sistemas Desktop</p>
+            <p class="hero__subtitle">Transformo gargalos operacionais em sistemas digitais: do levantamento com o usuario ate o .exe na mao dele.</p>
+            <div class="hero__links">
+                
+                <a href="https://github.com/marcianocamposgit" target="_blank" class="btn btn--primary">GitHub</a>
+                
+                
+                <a href="https://www.linkedin.com/in/marciano-campos-4133a43a/" target="_blank" class="btn btn--secondary">LinkedIn</a>
+                
+                
+                <a href="mailto:marcianocamp@gmail.com" class="btn btn--secondary">Email</a>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+        <div class="container">
+            <h2 class="section__title">Sobre</h2>
+            <div class="about__text">
+                
+                <p>Desenvolvedor com foco em resolver problemas reais de operacao e industria.
+Trabalho com Python e C# .NET, construindo desde pipelines de dados e
+automacoes desktop ate aplicacoes fullstack com deploy em nuvem.</p>
+                
+                <p>Meu diferencial e sentar com o usuario, entender a dor no detalhe,
+e entregar software que funciona no dia seguinte — sem servidor
+quando nao precisa, sem framework quando nao agrega.</p>
+                
+                <p>Experiencia pratica em ambientes industriais (NPI, IQC, SAP/MES),
+setor fiscal e educacao. Todos os projetos do portfolio resolvem
+dores reais com usuarios reais.</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPETENCIAS -->
+    <section class="section section--alt" id="competencias">
+        <div class="container">
+            <h2 class="section__title">Competencias</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Linguagens</h3>
+                    <div class="skill-tags">
+                        
+                        <span class="tag">Python</span>
+                        
+                        <span class="tag">C#</span>
+                        
+                        <span class="tag">JavaScript (ES6+)</span>
+                        
+                        <span class="tag">SQL</span>
+                        
+                        <span class="tag">PowerShell</span>
+                        
+                    </div>
+                </div>
+                
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Frameworks</h3>
+                    <div class="skill-tags">
+                        
+                        <span class="tag">FastAPI</span>
+                        
+                        <span class="tag">ASP.NET Core</span>
+                        
+                        <span class="tag">CustomTkinter</span>
+                        
+                        <span class="tag">Windows Forms</span>
+                        
+                        <span class="tag">Jinja2</span>
+                        
+                    </div>
+                </div>
+                
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Bancos</h3>
+                    <div class="skill-tags">
+                        
+                        <span class="tag">SQLite</span>
+                        
+                        <span class="tag">PostgreSQL</span>
+                        
+                        <span class="tag">SQLModel</span>
+                        
+                    </div>
+                </div>
+                
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Ferramentas</h3>
+                    <div class="skill-tags">
+                        
+                        <span class="tag">Git</span>
+                        
+                        <span class="tag">PyInstaller</span>
+                        
+                        <span class="tag">Pytest</span>
+                        
+                        <span class="tag">Ruff / Mypy</span>
+                        
+                        <span class="tag">Pydantic</span>
+                        
+                    </div>
+                </div>
+                
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Conceitos</h3>
+                    <div class="skill-tags">
+                        
+                        <span class="tag">Clean Architecture</span>
+                        
+                        <span class="tag">Domain-Driven Design</span>
+                        
+                        <span class="tag">ETL / Pipeline de Dados</span>
+                        
+                        <span class="tag">Offline-First (PWA)</span>
+                        
+                        <span class="tag">Merge Incremental</span>
+                        
+                        <span class="tag">SLA / Auditoria</span>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETOS DESTAQUE -->
+    <section class="section" id="projetos">
+        <div class="container">
+            <h2 class="section__title">Projetos em Destaque</h2>
+            
+            <article class="project project--featured">
+                <div class="project__header">
+                    <h3 class="project__name">Sistema de Digitalizacao de Processo NPI</h3>
+                    <span class="project__status project__status--active">Em producao</span>
+                </div>
+                <p class="project__tagline">Plataforma web que digitalizou 100% do fluxo de New Product Introduction substituindo planilhas e processos manuais</p>
+
+                <div class="project__body">
+                    <div class="project__section">
+                        <h4>Contexto / Dor</h4>
+                        <p>O processo de NPI dependia de fluxos manuais (Word, Excel, WhatsApp),
+gerando falta de rastreabilidade por numero de serie, dependencia de
+conhecimento tribal e alto retrabalho na montagem do relatorio formal
+de engenharia (FOR.ENG-003).</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Decisao de Arquitetura</h4>
+                        <p>Adocao de Clean Architecture em .NET, separando rigorosamente Domain,
+Application, Infrastructure e Web. Implementacao de Use Case Pattern,
+Audit Interceptors no EF Core para rastreabilidade de alteracoes e
+motor de templates (QuestPDF) para geracao dinamica de 17 secoes do
+relatorio formal. Checklists digitais com gates de sequencia e
+instrucoes tecnicas embutidas (Rev05).</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Stack</h4>
+                        <div class="skill-tags">
+                            
+                            <span class="tag tag--tech">.NET / ASP.NET Core</span>
+                            
+                            <span class="tag tag--tech">Razor Pages</span>
+                            
+                            <span class="tag tag--tech">Entity Framework Core</span>
+                            
+                            <span class="tag tag--tech">SQLite</span>
+                            
+                            <span class="tag tag--tech">QuestPDF</span>
+                            
+                            <span class="tag tag--tech">xUnit / NetArchTest</span>
+                            
+                            <span class="tag tag--tech">Bootstrap 5</span>
+                            
+                        </div>
+                    </div>
+                    <div class="project__section">
+                        <h4>Impacto</h4>
+                        <ul class="impact-list">
+                            
+                            <li>Digitalizacao de 100% do fluxo NPI</li>
+                            
+                            <li>Eliminacao de entradas manuais e erros de transcricao</li>
+                            
+                            <li>Garantia de integridade dos dados para auditoria via EF Core Interceptors</li>
+                            
+                            <li>Reducao drastica do tempo de preparacao da documentacao de engenharia</li>
+                            
+                            <li>Acompanhamento pos-NPI automatizado de 4 semanas</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project__links">
+                    
+                    
+                </div>
+            </article>
+            
+            <article class="project project--featured">
+                <div class="project__header">
+                    <h3 class="project__name">Sistema de Gestao para Estabelecimento de Alimentacao</h3>
+                    <span class="project__status project__status--active">Em producao</span>
+                </div>
+                <p class="project__tagline">Sistema web local-first para operacao completa: mesas, comandas, caixa, estoque e relatorios, sem internet</p>
+
+                <div class="project__body">
+                    <div class="project__section">
+                        <h4>Contexto / Dor</h4>
+                        <p>Estabelecimento operava com caderno de comandas, calculo manual de conta
+e controle de estoque no papel. Sem internet confiavel, com tablets
+Android reaproveitados e equipe com pouca familiaridade com tecnologia.
+Precisava de um sistema que funcionasse 100% na rede local, sem depender
+de nuvem, e que fosse operavel por toque em tela pequena.</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Decisao de Arquitetura</h4>
+                        <p>Arquitetura web local-first: servidor Flask + Waitress num PC Windows
+(caixa), clientes acessando via Chrome na rede Wi-Fi. SQLite em modo WAL
+para concorrencia de leitura/escrita entre tablet e PC na mesma comanda.
+Frontend responsivo a partir de 360px, otimizado para toque, com PWA
+instalavel em tela cheia. Empacotamento com PyInstaller em .exe standalone
+(sem Python no cliente), instalacao via .bat com configuracao automatica
+de firewall e inicializacao com o Windows. Backup automatico do banco
+com retencao de 7 dias. Migracao de versao desktop (Tkinter) para web
+preservando dados e historico.</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Stack</h4>
+                        <div class="skill-tags">
+                            
+                            <span class="tag tag--tech">Python 3.14</span>
+                            
+                            <span class="tag tag--tech">Flask + Waitress</span>
+                            
+                            <span class="tag tag--tech">SQLite (WAL)</span>
+                            
+                            <span class="tag tag--tech">Jinja2 + CSS proprio + JS vanilla</span>
+                            
+                            <span class="tag tag--tech">PyInstaller (.exe standalone)</span>
+                            
+                            <span class="tag tag--tech">PWA / Service Workers</span>
+                            
+                            <span class="tag tag--tech">pytest</span>
+                            
+                            <span class="tag tag--tech">PowerShell (instalacao e firewall)</span>
+                            
+                        </div>
+                    </div>
+                    <div class="project__section">
+                        <h4>Impacto</h4>
+                        <ul class="impact-list">
+                            
+                            <li>Operacao real em producao: PC caixa + tablet Android reaproveitado</li>
+                            
+                            <li>Zero dependencia de internet: funciona 100% na rede local</li>
+                            
+                            <li>Concorrencia real: garcom e caixa operam a mesma comanda simultaneamente</li>
+                            
+                            <li>Layout responsivo a partir de 360px (celular, tablet, PC)</li>
+                            
+                            <li>Instalacao automatizada (.bat): firewall, IP fixo, inicializacao com Windows</li>
+                            
+                            <li>Backup automatico diario + backup manual sob demanda</li>
+                            
+                            <li>Migracao suave da versao desktop (Tkinter) para web sem perda de dados</li>
+                            
+                            <li>11 etapas de entrega documentadas, com roteiro de instalacao e treinamento</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project__links">
+                    
+                    
+                </div>
+            </article>
+            
+            <article class="project project--featured">
+                <div class="project__header">
+                    <h3 class="project__name">Qive Assistente Fiscal</h3>
+                    <span class="project__status project__status--active">Em producao</span>
+                </div>
+                <p class="project__tagline">Sistema desktop de gestao fiscal com alertas, SLA e ranking de prestadores</p>
+
+                <div class="project__body">
+                    <div class="project__section">
+                        <h4>Contexto / Dor</h4>
+                        <p>O setor fiscal recebia dezenas de notas por dia via Qive, mas controlava
+tudo em planilhas manuais. Nao havia alertas de prazo, visibilidade para
+a gestao, nem historico das acoes tomadas. O assistente fiscal perdia
+~45min/dia montando planilhas que se perdiam a cada nova exportacao.</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Decisao de Arquitetura</h4>
+                        <p>Sistema desktop 100% local (sem servidor), com motor de regras configuraveis
+(R1: NFS-e 48h, R2: NF-e intra 7d, R3: NF-e inter 15d), merge incremental
+que preserva marcacoes do usuario entre importacoes, e controle de SLA com
+ranking de prestadores por atraso.</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Stack</h4>
+                        <div class="skill-tags">
+                            
+                            <span class="tag tag--tech">Python 3.12</span>
+                            
+                            <span class="tag tag--tech">CustomTkinter</span>
+                            
+                            <span class="tag tag--tech">SQLite (WAL)</span>
+                            
+                            <span class="tag tag--tech">pandas / openpyxl</span>
+                            
+                            <span class="tag tag--tech">PyInstaller</span>
+                            
+                            <span class="tag tag--tech">pytest (21 testes)</span>
+                            
+                        </div>
+                    </div>
+                    <div class="project__section">
+                        <h4>Impacto</h4>
+                        <ul class="impact-list">
+                            
+                            <li>314+ notas processadas por ciclo</li>
+                            
+                            <li>De ~45min/dia em planilhas para &lt;5min no dashboard</li>
+                            
+                            <li>4 KPIs em tempo real + ranking de prestadores</li>
+                            
+                            <li>Build standalone (.exe) - duplo clique, sem dependencias</li>
+                            
+                            <li>Usuario final validou e aprovou no primeiro dia</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project__links">
+                    <a href="https://github.com/marcianocamposgit/qive-assistente-fiscal" target="_blank" class="btn btn--small">Ver no GitHub</a>
+                    
+                </div>
+            </article>
+            
+            <article class="project project--featured">
+                <div class="project__header">
+                    <h3 class="project__name">MathQuest</h3>
+                    <span class="project__status project__status--done">Completo</span>
+                </div>
+                <p class="project__tagline">PWA educacional offline-first com backend FastAPI e painel parental</p>
+
+                <div class="project__body">
+                    <div class="project__section">
+                        <h4>Contexto / Dor</h4>
+                        <p>Necessidade de uma aplicacao educacional leve, acessivel e funcional em
+conectividade intermitente, sem overengineering de frameworks pesados.
+Foco em ensinar matematica por compreensao, nao memorizacao.</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Decisao de Arquitetura</h4>
+                        <p>Frontend JS Vanilla (ES6+) com Service Workers (offline-first).
+Backend Python FastAPI + SQLModel com auth JWT (pai) e token simples (crianca).
+Deploy em Render (API) + Netlify (front) + Aiven (PostgreSQL).
+Construido em 3 dias de desenvolvimento intensivo.</p>
+                    </div>
+                    <div class="project__section">
+                        <h4>Stack</h4>
+                        <div class="skill-tags">
+                            
+                            <span class="tag tag--tech">Python FastAPI</span>
+                            
+                            <span class="tag tag--tech">JavaScript ES6+ (vanilla)</span>
+                            
+                            <span class="tag tag--tech">SQLModel / PostgreSQL</span>
+                            
+                            <span class="tag tag--tech">JWT / Auth</span>
+                            
+                            <span class="tag tag--tech">Service Workers (PWA)</span>
+                            
+                            <span class="tag tag--tech">Chart.js</span>
+                            
+                            <span class="tag tag--tech">Netlify + Render</span>
+                            
+                        </div>
+                    </div>
+                    <div class="project__section">
+                        <h4>Impacto</h4>
+                        <ul class="impact-list">
+                            
+                            <li>Entrega fullstack end-to-end em 3 dias</li>
+                            
+                            <li>PWA instalavel, funciona 100% offline</li>
+                            
+                            <li>17 conquistas + 3 modos de jogo + progressao por nivel</li>
+                            
+                            <li>Painel do pai com graficos e historico sem cadastro obrigatorio</li>
+                            
+                            <li>Deploy multi-plataforma (Netlify + Render + Aiven)</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project__links">
+                    <a href="https://github.com/marcianocamposgit/mathquest" target="_blank" class="btn btn--small">Ver no GitHub</a>
+                    
+                    <a href="https://dreamy-mandazi-f4f46b.netlify.app" target="_blank" class="btn btn--small btn--secondary">Demo</a>
+                    
+                </div>
+            </article>
+            
+        </div>
+    </section>
+
+    <!-- OUTROS PROJETOS -->
+    
+    <section class="section section--alt" id="outros">
+        <div class="container">
+            <h2 class="section__title">Outros Projetos</h2>
+            <div class="projects-grid">
+                
+                <article class="project project--compact">
+                    <div class="project__header">
+                        <h3 class="project__name">Sistema IQC</h3>
+                        <span class="project__status project__status--done">Completo</span>
+                    </div>
+                    <p class="project__tagline">Controle de qualidade industrial conforme NBR 5426</p>
+                    <div class="skill-tags">
+                        
+                        <span class="tag tag--small">C# .NET 8.0</span>
+                        
+                        <span class="tag tag--small">Windows Forms</span>
+                        
+                        <span class="tag tag--small">SQLite</span>
+                        
+                        <span class="tag tag--small">EPPlus (Excel)</span>
+                        
+                    </div>
+                    <div class="project__links">
+                        <a href="https://github.com/marcianocamposgit/SistemaIQC" target="_blank" class="btn btn--small">GitHub</a>
+                    </div>
+                </article>
+                
+                <article class="project project--compact">
+                    <div class="project__header">
+                        <h3 class="project__name">Job Hunter Automation</h3>
+                        <span class="project__status project__status--wip">Em desenvolvimento</span>
+                    </div>
+                    <p class="project__tagline">Pipeline ETL para triagem inteligente de vagas com LLM Scoring</p>
+                    <div class="skill-tags">
+                        
+                        <span class="tag tag--small">Python 3.12+</span>
+                        
+                        <span class="tag tag--small">Pydantic v2</span>
+                        
+                        <span class="tag tag--small">SQLite</span>
+                        
+                        <span class="tag tag--small">Pytest</span>
+                        
+                        <span class="tag tag--small">Ruff / Mypy</span>
+                        
+                    </div>
+                    <div class="project__links">
+                        <a href="https://github.com/marcianocamposgit/job-hunter-automation" target="_blank" class="btn btn--small">GitHub</a>
+                    </div>
+                </article>
+                
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>Marciano Ferreira Campos &middot; Manaus, AM</p>
+            <p class="footer__sub">Construido com Python + Jinja2 + YAML &middot; Conteudo e apresentacao separados</p>
+        </div>
+    </footer>
+
+</body>
+</html>

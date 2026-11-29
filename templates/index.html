@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -100,7 +100,7 @@
                 </div>
 
                 <div class="project__links">
-                    <a href="{{ proj.repo }}" target="_blank" class="btn btn--small">Ver no GitHub</a>
+                    {% if proj.repo %}<a href="{{ proj.repo }}" target="_blank" class="btn btn--small">Ver no GitHub</a>{% endif %}
                     {% if proj.demo is defined and proj.demo %}
                     <a href="{{ proj.demo }}" target="_blank" class="btn btn--small btn--secondary">Demo</a>
                     {% endif %}
@@ -129,7 +129,7 @@
                         {% endfor %}
                     </div>
                     <div class="project__links">
-                        <a href="{{ proj.repo }}" target="_blank" class="btn btn--small">GitHub</a>
+                        {% if proj.repo %}<a href="{{ proj.repo }}" target="_blank" class="btn btn--small">GitHub</a>{% endif %}
                     </div>
                 </article>
                 {% endfor %}
